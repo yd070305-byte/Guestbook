@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>감자도리 방명록 — 한 줄 방명록</title>
+    <meta name="description" content="심플하고 깔끔한 감자도리 한 줄 방명록. 짧은 인사와 따뜻한 한 줄을 자유롭게 남겨 주세요." />
+    <meta property="og:title" content="감자도리 방명록 — 한 줄 방명록" />
+    <meta property="og:description" content="심플하고 깔끔한 감자도리 한 줄 방명록. 짧은 인사와 따뜻한 한 줄을 자유롭게 남겨 주세요." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-canvas: #f6f7f4;
+        --bg-surface: #ffffff;
+        --bg-input: #fafbf9;
+        --bg-subtle: #eff1ec;
+        --ink-primary: #1e221d;
+        --ink-secondary: #535b50;
+        --ink-muted: #687065;
+        --border-hairline: #dfe3db;
+        --border-strong: #c8cec2;
+        --accent: #3d4f34;
+        --accent-hover: #2f3e28;
+        --accent-ring: rgba(61, 79, 52, 0.22);
+        --potato-tint: #b99768;
+        --danger: #b42318;
+        --danger-bg: #fef3f2;
+        --danger-border: #f5c2be;
+        --radius-card: 16px;
+        --radius-control: 10px;
+        --font-display: 'Gowun Batang', 'AppleMyungjo', Georgia, serif;
+        --font-sans: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg-canvas);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* Top bar: clean single-line editorial header */
+      .site-header {
+        border-bottom: 1px solid var(--border-hairline);
+        background-color: var(--bg-canvas);
+      }
+
+      .header-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink-primary);
+        text-decoration: none;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        width: 24px;
+        height: 24px;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .header-count {
+        font-size: 13px;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Main layout container */
+      .page-container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 56px 24px 80px;
+      }
+
+      /* Hero intro */
+      .intro-section {
+        margin-bottom: 36px;
+      }
+
+      .intro-title {
+        margin: 0 0 12px;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.2vw, 2.75rem);
+        font-weight: 700;
+        line-height: 1.22;
+        letter-spacing: -0.02em;
+        color: var(--ink-primary);
+        text-wrap: balance;
+      }
+
+      .intro-desc {
+        margin: 0;
+        max-width: 58ch;
+        color: var(--ink-secondary);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      /* Composer card */
+      .composer-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 28px;
+        margin-bottom: 48px;
+      }
+
+      .composer-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 16px;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .label-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .field-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-primary);
+        letter-spacing: -0.005em;
+      }
+
+      .char-counter {
+        font-size: 12px;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .char-counter.near-limit {
+        color: var(--danger);
+        font-weight: 600;
+      }
+
+      .text-input {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-control);
+        background-color: var(--bg-input);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.4;
+        transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+      }
+
+      .text-input::placeholder {
+        color: #737b70;
+      }
+
+      .text-input:hover {
+        border-color: var(--border-strong);
+      }
+
+      .text-input:focus-visible {
+        outline: none;
+        background-color: var(--bg-surface);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-ring);
+      }
+
+      .text-input.is-invalid {
+        border-color: var(--danger);
+        background-color: var(--danger-bg);
+      }
+
+      .text-input.is-invalid:focus-visible {
+        box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.14);
+      }
+
+      .composer-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-top: 2px;
+      }
+
+      .feedback-slot {
+        flex: 1;
+        min-width: 220px;
+        min-height: 22px;
+        display: flex;
+        align-items: center;
+      }
+
+      .form-hint {
+        margin: 0;
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      .error-banner {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--danger);
+        animation: fadeSlideIn 180ms var(--ease-out);
+      }
+
+      .error-banner svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .submit-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 24px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-control);
+        background-color: var(--accent);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 160ms var(--ease-out), transform 120ms var(--ease-out), box-shadow 160ms var(--ease-out);
+      }
+
+      .submit-button:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .submit-button:active {
+        transform: translateY(1px);
+      }
+
+      .submit-button:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--accent-ring);
+      }
+
+      /* Feed section */
+      .list-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .list-heading {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink-primary);
+      }
+
+      .list-meta {
+        font-size: 13px;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Guestbook card grid */
+      .guestbook-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .entry-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 132px;
+        transition: border-color 180ms var(--ease-out);
+      }
+
+      .entry-card:hover {
+        border-color: var(--border-strong);
+      }
+
+      .entry-card.is-new {
+        animation: cardEnter 240ms var(--ease-out);
+      }
+
+      .entry-message {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 17px;
+        line-height: 1.55;
+        color: var(--ink-primary);
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+
+      .entry-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--bg-subtle);
+      }
+
+      .entry-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        font-size: 13px;
+        color: var(--ink-muted);
+        flex-wrap: wrap;
+      }
+
+      .entry-author {
+        font-weight: 600;
+        color: var(--ink-primary);
+        overflow-wrap: anywhere;
+      }
+
+      .meta-sep {
+        color: var(--border-strong);
+        user-select: none;
+      }
+
+      .entry-time {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .delete-button {
+        padding: 4px 8px;
+        margin: -4px -8px -4px 0;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--ink-muted);
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+      }
+
+      .delete-button:hover {
+        color: var(--danger);
+        background-color: var(--danger-bg);
+      }
+
+      .delete-button:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--accent-ring);
+      }
+
+      /* Empty state */
+      .empty-state {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-card);
+        padding: 56px 24px;
+        text-align: center;
+      }
+
+      .empty-mark {
+        width: 44px;
+        height: 44px;
+        margin: 0 auto 14px;
+        display: block;
+        color: var(--potato-tint);
+        opacity: 0.9;
+      }
+
+      .empty-title {
+        margin: 0 0 6px;
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .empty-desc {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-secondary);
+      }
+
+      /* Toast notification */
+      .toast-region {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        pointer-events: none;
+      }
+
+      .toast {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 18px;
+        border-radius: var(--radius-control);
+        background-color: var(--ink-primary);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        pointer-events: auto;
+        box-shadow: 0 8px 24px rgba(30, 34, 29, 0.16);
+        animation: toastIn 200ms var(--ease-out);
+      }
+
+      .toast-undo {
+        padding: 2px 6px;
+        border: none;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 140ms var(--ease-out);
+      }
+
+      .toast-undo:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+
+      /* Footer */
+      .site-footer {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 24px 40px;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Motion */
+      @keyframes cardEnter {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(2px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* Responsive: Tablet & Mobile */
+      @media (max-width: 720px) {
+        .header-inner {
+          padding: 16px 18px;
+        }
+
+        .page-container {
+          padding: 36px 18px 64px;
+        }
+
+        .intro-section {
+          margin-bottom: 28px;
+        }
+
+        .composer-card {
+          padding: 20px 18px;
+          margin-bottom: 36px;
+        }
+
+        .field-grid {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+
+        .composer-actions {
+          flex-direction: column-reverse;
+          align-items: stretch;
+          gap: 12px;
+        }
+
+        .feedback-slot {
+          min-width: 0;
+        }
+
+        .submit-button {
+          width: 100%;
+          min-height: 46px;
+        }
+
+        .guestbook-list {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .entry-card {
+          padding: 18px 20px;
+          min-height: 0;
+        }
+
+        .site-footer {
+          padding: 20px 18px 36px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="감자도리 방명록 처음으로 이동">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M14 7.5C14 5.2 15.6 3.5 18 3.5C18 5.8 16.4 7.5 14 7.5Z"
+              stroke="#3D4F34"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M14 7.5C14 5.8 12.6 4.5 10.6 4.5C10.6 6.2 12 7.5 14 7.5Z"
+              stroke="#3D4F34"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M14 7.5V9.5"
+              stroke="#3D4F34"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M14 9.5C9.2 9.5 6 12.7 6 17.1C6 21.6 9.3 24.5 14 24.5C18.7 24.5 22 21.6 22 17.1C22 12.7 18.8 9.5 14 9.5Z"
+              fill="#F3EBDD"
+              stroke="#9D7D50"
+              stroke-width="1.6"
+            />
+            <circle cx="11.2" cy="16.4" r="1" fill="#4B3E2B" />
+            <circle cx="16.8" cy="16.4" r="1" fill="#4B3E2B" />
+            <path
+              d="M12.2 19.6C12.7 20.2 13.3 20.5 14 20.5C14.7 20.5 15.3 20.2 15.8 19.6"
+              stroke="#4B3E2B"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>감자도리 방명록</span>
+        </a>
+        <div class="header-count" id="headerCount" aria-live="polite">남긴 글 0개</div>
+      </div>
+    </header>
+
+    <main id="top" class="page-container">
+      <section class="intro-section" aria-labelledby="pageTitle">
+        <h1 id="pageTitle" class="intro-title">한 줄 방명록</h1>
+        <p class="intro-desc">
+          별도의 로그인 없이 다녀간 흔적을 남길 수 있어요. 이름과 짧은 한 줄 메시지를 적어 등록해 주세요.
+        </p>
+      </section>
+
+      <section class="composer-card" aria-label="방명록 작성">
+        <form id="guestbookForm" class="composer-form" novalidate>
+          <div class="field-grid">
+            <div class="field-group">
+              <div class="label-row">
+                <label for="authorInput" class="field-label">작성자 이름</label>
+              </div>
+              <input
+                id="authorInput"
+                name="author"
+                type="text"
+                class="text-input"
+                maxlength="24"
+                placeholder="예: 감자도리"
+                autocomplete="name"
+                aria-describedby="formFeedback"
+              />
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="messageInput" class="field-label">한 줄 메시지</label>
+                <span id="charCounter" class="char-counter" aria-live="polite">0 / 120</span>
+              </div>
+              <input
+                id="messageInput"
+                name="message"
+                type="text"
+                class="text-input"
+                maxlength="120"
+                placeholder="오늘의 한 줄이나 따뜻한 인사를 남겨 주세요"
+                aria-describedby="formFeedback"
+              />
+            </div>
+          </div>
+
+          <div class="composer-actions">
+            <div class="feedback-slot" id="formFeedback" role="alert" aria-live="assertive">
+              <p class="form-hint" id="defaultHint">작성한 글은 최신순으로 아래 목록에 바로 추가됩니다.</p>
+              <p class="error-banner hidden" id="errorBanner">
+                <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M8 4.8V8.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  <circle cx="8" cy="11" r="0.85" fill="currentColor" />
+                </svg>
+                <span id="errorText"></span>
+              </p>
+            </div>
+            <button type="submit" class="submit-button">등록하기</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="listHeading">
+        <div class="list-header">
+          <h2 id="listHeading" class="list-heading">다녀간 이야기</h2>
+          <span class="list-meta" id="listMeta">최신순 · 0개</span>
+        </div>
+
+        <ul id="guestbookList" class="guestbook-list" aria-live="polite"></ul>
+
+        <div id="emptyState" class="empty-state">
+          <svg
+            class="empty-mark"
+            viewBox="0 0 44 44"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M22 13C22 9.4 24.5 7 28 7C28 10.6 25.5 13 22 13Z"
+              stroke="#3D4F34"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M22 13C22 10.4 19.9 8.5 17 8.5C17 11.1 19.1 13 22 13Z"
+              stroke="#3D4F34"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M22 13V16"
+              stroke="#3D4F34"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M22 16C14.8 16 10 20.6 10 27.1C10 33.6 14.9 37.8 22 37.8C29.1 37.8 34 33.6 34 27.1C34 20.6 29.2 16 22 16Z"
+              fill="#F6F0E4"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <circle cx="17.8" cy="26.2" r="1.4" fill="#5A4D38" />
+            <circle cx="26.2" cy="26.2" r="1.4" fill="#5A4D38" />
+            <path
+              d="M19.3 30.8C20.1 31.6 21 32 22 32C23 32 23.9 31.6 24.7 30.8"
+              stroke="#5A4D38"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <p class="empty-title">아직 남겨진 한 줄이 없어요</p>
+          <p class="empty-desc">위 입력칸에 이름과 메시지를 적고 첫 번째 방명록을 남겨 보세요.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>감자도리 방명록</span>
+      <span>이 브라우저에 자동으로 저장됩니다.</span>
+    </footer>
+
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var STORAGE_KEY = 'gamjadori_guestbook_entries_v1';
+        var MAX_MESSAGE_LENGTH = 120;
+
+        var form = document.getElementById('guestbookForm');
+        var authorInput = document.getElementById('authorInput');
+        var messageInput = document.getElementById('messageInput');
+        var charCounter = document.getElementById('charCounter');
+        var defaultHint = document.getElementById('defaultHint');
+        var errorBanner = document.getElementById('errorBanner');
+        var errorText = document.getElementById('errorText');
+        var guestbookList = document.getElementById('guestbookList');
+        var emptyState = document.getElementById('emptyState');
+        var headerCount = document.getElementById('headerCount');
+        var listMeta = document.getElementById('listMeta');
+        var toastRegion = document.getElementById('toastRegion');
+
+        var toastTimer = null;
+        var lastDeleted = null;
+
+        function padTwo(num) {
+          return String(num).padStart(2, '0');
+        }
+
+        function formatTimestamp(date) {
+          var year = date.getFullYear();
+          var month = padTwo(date.getMonth() + 1);
+          var day = padTwo(date.getDate());
+          var hours = padTwo(date.getHours());
+          var minutes = padTwo(date.getMinutes());
+          return year + '-' + month + '-' + day + ' ' + hours + ':' + minutes;
+        }
+
+        function loadEntries() {
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            return parsed.filter(function (item) {
+              return (
+                item &&
+                typeof item.id === 'string' &&
+                typeof item.author === 'string' &&
+                typeof item.message === 'string' &&
+                typeof item.createdAt === 'string'
+              );
+            });
+          } catch (err) {
+            return [];
+          }
+        }
+
+        function saveEntries(list) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          } catch (err) {
+            /* Graceful fallback when localStorage is unavailable */
+          }
+        }
+
+        var entries = loadEntries();
+
+        function updateCounter() {
+          var len = messageInput.value.length;
+          charCounter.textContent = len + ' / ' + MAX_MESSAGE_LENGTH;
+          if (len >= MAX_MESSAGE_LENGTH - 10) {
+            charCounter.classList.add('near-limit');
+          } else {
+            charCounter.classList.remove('near-limit');
+          }
+        }
+
+        function showError(message, invalidFields) {
+          defaultHint.classList.add('hidden');
+          errorText.textContent = message;
+          errorBanner.classList.remove('hidden');
+
+          authorInput.classList.toggle('is-invalid', invalidFields.indexOf('author') !== -1);
+          messageInput.classList.toggle('is-invalid', invalidFields.indexOf('message') !== -1);
+        }
+
+        function clearError() {
+          errorBanner.classList.add('hidden');
+          errorText.textContent = '';
+          defaultHint.classList.remove('hidden');
+          authorInput.classList.remove('is-invalid');
+          messageInput.classList.remove('is-invalid');
+        }
+
+        function clearToast() {
+          if (toastTimer) {
+            window.clearTimeout(toastTimer);
+            toastTimer = null;
+          }
+          toastRegion.textContent = '';
+        }
+
+        function showToast(text, options) {
+          clearToast();
+          var toast = document.createElement('div');
+          toast.className = 'toast';
+
+          var label = document.createElement('span');
+          label.textContent = text;
+          toast.appendChild(label);
+
+          if (options && typeof options.onUndo === 'function') {
+            var undoBtn = document.createElement('button');
+            undoBtn.type = 'button';
+            undoBtn.className = 'toast-undo';
+            undoBtn.textContent = '되돌리기';
+            undoBtn.addEventListener('click', function () {
+              options.onUndo();
+              clearToast();
+            });
+            toast.appendChild(undoBtn);
+          }
+
+          toastRegion.appendChild(toast);
+          toastTimer = window.setTimeout(clearToast, options && options.duration ? options.duration : 2600);
+        }
+
+        function createEntryCard(entry, isNew) {
+          var li = document.createElement('li');
+          li.className = isNew ? 'entry-card is-new' : 'entry-card';
+          li.dataset.id = entry.id;
+
+          var messageEl = document.createElement('p');
+          messageEl.className = 'entry-message';
+          messageEl.textContent = entry.message;
+
+          var footer = document.createElement('div');
+          footer.className = 'entry-footer';
+
+          var meta = document.createElement('div');
+          meta.className = 'entry-meta';
+
+          var authorEl = document.createElement('span');
+          authorEl.className = 'entry-author';
+          authorEl.textContent = entry.author;
+
+          var sep = document.createElement('span');
+          sep.className = 'meta-sep';
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '·';
+
+          var timeEl = document.createElement('time');
+          timeEl.className = 'entry-time';
+          timeEl.textContent = entry.createdAt;
+          timeEl.setAttribute('datetime', entry.createdAt.replace(' ', 'T'));
+
+          meta.appendChild(authorEl);
+          meta.appendChild(sep);
+          meta.appendChild(timeEl);
+
+          var deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'delete-button';
+          deleteBtn.textContent = '삭제';
+          deleteBtn.setAttribute('aria-label', entry.author + '님의 방명록 삭제');
+          deleteBtn.addEventListener('click', function () {
+            removeEntry(entry.id);
+          });
+
+          footer.appendChild(meta);
+          footer.appendChild(deleteBtn);
+
+          li.appendChild(messageEl);
+          li.appendChild(footer);
+
+          return li;
+        }
+
+        function updateCounts() {
+          var count = entries.length;
+          headerCount.textContent = '남긴 글 ' + count + '개';
+          listMeta.textContent = '최신순 · ' + count + '개';
+          emptyState.classList.toggle('hidden', count > 0);
+          guestbookList.classList.toggle('hidden', count === 0);
+        }
+
+        function renderAll(newestId) {
+          guestbookList.textContent = '';
+          entries.forEach(function (entry) {
+            guestbookList.appendChild(createEntryCard(entry, entry.id === newestId));
+          });
+          updateCounts();
+        }
+
+        function removeEntry(id) {
+          var index = entries.findIndex(function (item) {
+            return item.id === id;
+          });
+          if (index === -1) return;
+
+          var removed = entries[index];
+          lastDeleted = { entry: removed, index: index };
+          entries.splice(index, 1);
+          saveEntries(entries);
+          renderAll();
+
+          showToast('방명록을 삭제했어요.', {
+            duration: 4200,
+            onUndo: function () {
+              if (!lastDeleted) return;
+              var restoreIndex = Math.min(lastDeleted.index, entries.length);
+              entries.splice(restoreIndex, 0, lastDeleted.entry);
+              saveEntries(entries);
+              renderAll(lastDeleted.entry.id);
+              lastDeleted = null;
+            },
+          });
+        }
+
+        authorInput.addEventListener('input', function () {
+          if (authorInput.classList.contains('is-invalid') && authorInput.value.trim() !== '') {
+            if (!messageInput.classList.contains('is-invalid')) {
+              clearError();
+            } else {
+              authorInput.classList.remove('is-invalid');
+              errorText.textContent = '한 줄 메시지를 입력해 주세요.';
+            }
+          }
+        });
+
+        messageInput.addEventListener('input', function () {
+          updateCounter();
+          if (messageInput.classList.contains('is-invalid') && messageInput.value.trim() !== '') {
+            if (!authorInput.classList.contains('is-invalid')) {
+              clearError();
+            } else {
+              messageInput.classList.remove('is-invalid');
+              errorText.textContent = '작성자 이름을 입력해 주세요.';
+            }
+          }
+        });
+
+        authorInput.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            messageInput.focus();
+          }
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          var author = authorInput.value.trim();
+          var message = messageInput.value.trim();
+
+          if (!author && !message) {
+            showError('작성자 이름과 한 줄 메시지를 모두 입력해 주세요.', ['author', 'message']);
+            authorInput.focus();
+            return;
+          }
+
+          if (!author) {
+            showError('작성자 이름을 입력해 주세요.', ['author']);
+            authorInput.focus();
+            return;
+          }
+
+          if (!message) {
+            showError('한 줄 메시지를 입력해 주세요.', ['message']);
+            messageInput.focus();
+            return;
+          }
+
+          clearError();
+
+          var newEntry = {
+            id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 8),
+            author: author,
+            message: message,
+            createdAt: formatTimestamp(new Date()),
+          };
+
+          entries.unshift(newEntry);
+          saveEntries(entries);
+          renderAll(newEntry.id);
+
+          messageInput.value = '';
+          updateCounter();
+          messageInput.focus();
+          showToast('한 줄 방명록이 등록되었어요.');
+        });
+
+        updateCounter();
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>
